@@ -1,0 +1,165 @@
+.list-page {
+  min-height: 100vh;
+  padding: 72px 0;
+  max-width: 730px;
+  margin: 0 auto;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 65px;
+}
+
+.list-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.list-title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.list-count {
+  font-size: 13px;
+  letter-spacing: -0.1px;
+}
+
+.text-muted-light {
+  color: #888eb0;
+}
+
+.text-muted-dark {
+  color: #dfe3fa;
+}
+
+.count-short {
+  display: none;
+}
+
+.list-header-right {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.new-invoice-btn {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #7c5dfa;
+  color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  padding: 8px 15px 8px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.new-invoice-btn:hover {
+  background: #9277ff;
+}
+
+.new-invoice-icon {
+  width: 32px;
+  height: 32px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.new-invoice-text-short {
+  display: none;
+}
+
+.invoice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 24px;
+  gap: 24px;
+}
+
+.empty-img {
+  width: 242px;
+  height: auto;
+}
+
+.empty-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.63px;
+}
+
+.empty-body {
+  font-size: 12px;
+  line-height: 22px;
+  max-width: 220px;
+}
+
+@media (max-width: 767px) {
+  .list-page {
+    padding: 32px 24px;
+    padding-top: calc(72px + 32px);
+  }
+
+  .list-header {
+    margin-bottom: 40px;
+  }
+
+  .list-title {
+    font-size: 20px;
+  }
+
+  .count-full {
+    display: none;
+  }
+
+  .count-short {
+    display: inline;
+  }
+
+  .list-header-right {
+    gap: 18px;
+  }
+
+  .new-invoice-text-full {
+    display: none;
+  }
+
+  .new-invoice-text-short {
+    display: inline;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .list-page {
+    padding: 56px 48px;
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .list-page {
+    padding: 72px 0;
+    margin-left: calc(103px + ((100vw - 103px - 730px) / 2));
+  }
+}

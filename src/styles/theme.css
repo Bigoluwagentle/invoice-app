@@ -1,0 +1,53 @@
+.card-light {
+  background: #ffffff;
+  color: #0c0e16;
+}
+
+.card-dark {
+  background: #1e2139;
+  color: #ffffff;
+}
+
+.sidebar-light {
+  background: #373b53;
+}
+
+.sidebar-dark {
+  background: #1e2139;
+}
+
+.input-light {
+  background: #ffffff;
+  border: 1px solid #dfe3fa;
+  color: #0c0e16;
+}
+
+.input-dark {
+  background: #252945;
+  border: 1px solid #252945;
+  color: #ffffff;
+}
+
+.input-light:focus {
+  border-color: #7c5dfa;
+}
+
+.input-dark:focus {
+  border-color: #7c5dfa;
+}
+
+.label-light {
+  color: #7e88c3;
+}
+
+.label-dark {
+  color: #dfe3fa;
+}
+
+.overlay-light {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.overlay-dark {
+  background: rgba(0, 0, 0, 0.7);
+}

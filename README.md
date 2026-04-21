@@ -1,70 +1,118 @@
-# Getting Started with Create React App
+# Invoice Management App — HNG14 Stage 2
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fully responsive Invoice Management Application built with React.
 
-## Available Scripts
+## Live Demo
+<!-- Add your Vercel/Netlify link here after deploying -->
 
-In the project directory, you can run:
+## GitHub
+<!-- Add your repo link here -->
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Setup Instructions
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. **Clone the repo**
+   ```bash
+   git clone <your-repo-url>
+   cd invoice-app
+   ```
 
-### `npm test`
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
 
-### `npm run build`
+4. **Build for production**
+   ```bash
+   npm run build
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Architecture
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+src/
+├── components/         # Reusable UI components
+│   ├── Sidebar         # Navigation + theme toggle
+│   ├── StatusBadge     # Paid / Pending / Draft badge
+│   ├── InvoiceCard     # Single invoice row in list
+│   ├── FilterDropdown  # Checkbox filter by status
+│   ├── DeleteModal     # Confirmation modal
+│   └── InvoiceForm     # Create / Edit form with validation
+│
+├── pages/              # Route-level page components
+│   ├── InvoiceList     # Home — shows all invoices
+│   └── InvoiceDetail   # Single invoice view
+│
+├── context/
+│   ├── ThemeContext     # Dark / light mode state
+│   └── InvoiceContext  # Global invoice CRUD state
+│
+├── data/
+│   └── invoices.js     # Seed data (5 sample invoices)
+│
+└── styles/
+    ├── global.css      # Reset + body classes
+    └── theme.css       # Reusable dark/light helpers
+    └── DeleteModal.css       # DeleteModal.jsx
+    └── FilterDropdown.css       # FilterDropdown
+    └── InvoiceCard.css       # InvoiceCard
+    └── InvoiceDetail.css       # InvoiceDetail
+    └── InvoiceForm.css       # InvoiceForm
+    └── InvoiceList.css       # invoiceList
+    └── Sidebar.css       # Sidebar
+    └── StatusBadge.css       # StatusBadge
+    
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Features
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **CRUD** — Create, read, update, delete invoices
+- **Draft saving** — Save incomplete invoices as drafts
+- **Mark as Paid** — Move pending invoices to paid
+- **Filter by status** — All, Draft, Pending, Paid
+- **Light / Dark mode** — Toggle persists via localStorage
+- **Form validation** — Required fields, email format, positive numbers
+- **Delete confirmation modal** — With ESC + focus trap
+- **Responsive** — Mobile (320px+), Tablet (768px+), Desktop (1024px+)
+- **Data persistence** — localStorage keeps data across page reloads
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Trade-offs
 
-## Learn More
+- Used **localStorage** instead of a backend/IndexedDB for simplicity and speed. For a production app, a real database (Supabase, Firebase, or a Node/Express API) would be better.
+- CSS is plain per-component files — no preprocessors or CSS-in-JS. Keeps it simple and readable.
+- No animation library — transitions are pure CSS for performance.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Accessibility Notes
 
-### Code Splitting
+- All form inputs have `<label>` elements with `htmlFor`
+- Buttons are all `<button>` elements
+- DeleteModal traps focus and closes on ESC key
+- Invoice cards are keyboard navigable (Enter to open)
+- Status badges have good color contrast (WCAG AA)
+- Semantic HTML used throughout (`<nav>`, `<main>`, `<section>`, `<address>`, `<table>`)
+- `aria-label` on icon-only buttons
+- `role="dialog"` and `aria-modal="true"` on modal and form panel
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## Improvements Beyond Requirements
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Seed data pre-loaded on first visit so the app doesn't look empty
+- Invoice ID auto-generated (2 letters + 4 digits format)
+- Payment due date auto-calculated from creation date + payment terms
+- Editing a draft moves it to "pending" status on save
+- Empty state shown when no invoices match the active filter

@@ -1,0 +1,45 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 15px;
+  transition: background 0.3s, color 0.3s;
+}
+
+body.light {
+  background: #f8f8fb;
+  color: #0c0e16;
+}
+
+body.dark {
+  background: #141625;
+  color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+ul {
+  list-style: none;
+}
