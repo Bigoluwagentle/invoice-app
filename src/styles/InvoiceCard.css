@@ -1,65 +1,32 @@
 .invoice-card {
   display: grid;
-  grid-template-columns: auto 1fr auto auto auto auto;
+  grid-template-columns: 120px 1fr auto auto auto 12px;
   align-items: center;
   gap: 16px;
   padding: 16px 24px;
   border-radius: 8px;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s;
+  list-style: none;
 }
 
-.card-light {
-  background: #ffffff;
-  color: #0c0e16;
-}
+.card-light { background: #ffffff; }
+.card-dark  { background: #1e2139; }
 
-.card-dark {
-  background: #1e2139;
-  color: #ffffff;
-}
+.invoice-card:hover { border-color: #7c5dfa; }
+.invoice-card:focus-visible { outline: 2px solid #7c5dfa; outline-offset: 2px; }
 
-.invoice-card:hover {
-  border-color: #7c5dfa;
-}
+.card-id   { font-size: 12px; font-weight: 700; letter-spacing: -0.25px; }
+.card-hash { color: #7e88c3; }
+.card-due  { font-size: 12px; }
+.card-client { font-size: 12px; }
+.card-amount { font-size: 16px; font-weight: 700; letter-spacing: -0.8px; }
 
-.card-id {
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: -0.25px;
-}
+.muted-light { color: #7e88c3; }
+.muted-dark  { color: #dfe3fa; }
 
-.hash {
-  color: #7e88c3;
-}
-
-.card-due {
-  font-size: 12px;
-}
-
-.card-client {
-  font-size: 12px;
-}
-
-.card-amount {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.8px;
-}
-
-.text-muted-light {
-  color: #7e88c3;
-}
-
-.text-muted-dark {
-  color: #dfe3fa;
-}
-
-.card-arrow {
-  display: flex;
-  align-items: center;
-}
+.card-arrow { display: flex; align-items: center; }
 
 @media (max-width: 767px) {
   .invoice-card {
@@ -68,37 +35,10 @@
     gap: 8px;
     padding: 24px;
   }
-
-  .card-id {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .card-client {
-    grid-column: 2;
-    grid-row: 1;
-    text-align: right;
-  }
-
-  .card-due {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .card-amount {
-    grid-column: 1;
-    grid-row: 3;
-    font-size: 18px;
-  }
-
-  .status-badge {
-    grid-column: 2;
-    grid-row: 2 / 4;
-    justify-self: end;
-    align-self: center;
-  }
-
-  .card-arrow {
-    display: none;
-  }
+  .card-id     { grid-column:1; grid-row:1; }
+  .card-client { grid-column:2; grid-row:1; text-align:right; }
+  .card-due    { grid-column:1; grid-row:2; }
+  .card-amount { grid-column:1; grid-row:3; font-size:18px; }
+  .status-badge { grid-column:2; grid-row:2 / 4; justify-self:end; align-self:center; }
+  .card-arrow  { display:none; }
 }

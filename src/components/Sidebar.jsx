@@ -7,8 +7,7 @@ function MoonIcon() {
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
       <path
         fill="#858BB2"
-        fillRule="evenodd"
-        d="M19.502 11.342a.703.703 0 00-.588.128 7.499 7.499 0 01-2.275 1.33 7.53 7.53 0 01-2.633.474A7.504 7.504 0 016.5 5.77a7.52 7.52 0 011.330-4.278.703.703 0 00-.015-.791.69.69 0 00-.750-.256A10.49 10.49 0 000 10.49C0 16.28 4.72 21 10.51 21c4.701 0 8.715-3.103 10.01-7.565a.692.692 0 00-.018-.093z"
+        d="M19.502 11.342a.703.703 0 00-.588.128 7.499 7.499 0 01-2.275 1.33 7.53 7.53 0 01-2.633.474A7.504 7.504 0 016.5 5.77a7.52 7.52 0 011.33-4.278.703.703 0 00-.015-.791.69.69 0 00-.75-.256A10.49 10.49 0 000 10.49C0 16.28 4.72 21 10.51 21c4.701 0 8.715-3.103 10.01-7.565a.692.692 0 00-.018-.093z"
       />
     </svg>
   );
@@ -25,25 +24,34 @@ function SunIcon() {
   );
 }
 
+function Logo() {
+  return (
+    <div className="sidebar-logo" aria-label="Invoice App logo">
+      <img src="/assets/Combined_Shape.png" alt="" className="logo-bolt" aria-hidden="true" />
+    </div>
+  );
+}
+
 export default function Sidebar() {
   const { isDark, toggleTheme } = useTheme();
 
   return (
-    <nav className={`sidebar ${isDark ? "sidebar-dark" : "sidebar-light"}`}>
-      <div className="sidebar-logo">
-        <div className="logo-bg">
-          <div className="logo-shape"></div>
-        </div>
-      </div>
+    <nav
+      className={`sidebar ${isDark ? "sidebar-dark" : "sidebar-light"}`}
+      role="navigation"
+      aria-label="Main navigation"
+    >
+      <Logo />
+
       <div className="sidebar-bottom">
         <button
           className="theme-toggle"
           onClick={toggleTheme}
-          aria-label="Toggle theme"
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         >
           {isDark ? <SunIcon /> : <MoonIcon />}
         </button>
-        <div className="sidebar-divider"></div>
+        <div className="sidebar-divider" role="separator" />
         <div className="avatar">
           <img src="https://i.pravatar.cc/40?img=3" alt="User avatar" />
         </div>

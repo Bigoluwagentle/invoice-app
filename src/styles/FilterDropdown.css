@@ -1,6 +1,4 @@
-.filter-wrapper {
-  position: relative;
-}
+.filter-wrapper { position: relative; }
 
 .filter-btn {
   display: flex;
@@ -13,32 +11,15 @@
   font-weight: 700;
   letter-spacing: -0.25px;
   padding: 4px 0;
-  transition: color 0.2s;
 }
 
-.filter-btn-light {
-  color: #0c0e16;
-}
+.filter-light { color: #0c0e16; }
+.filter-dark  { color: #ffffff; }
+.filter-btn:hover .filter-label { color: #7c5dfa; }
 
-.filter-btn-dark {
-  color: #ffffff;
-}
 
-.filter-btn:hover .filter-label {
-  color: #7c5dfa;
-}
-
-.filter-label-full {
-  display: inline;
-}
-
-.filter-chevron {
-  transition: transform 0.2s;
-}
-
-.filter-chevron.open {
-  transform: rotate(180deg);
-}
+.filter-chevron { transition: transform 0.2s; }
+.filter-chevron.open { transform: rotate(180deg); }
 
 .filter-dropdown {
   position: absolute;
@@ -51,17 +32,12 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  z-index: 200;
+  z-index: 300;
   box-shadow: 0 10px 20px rgba(0,0,0,0.25);
 }
 
-.filter-dropdown-light {
-  background: #ffffff;
-}
-
-.filter-dropdown-dark {
-  background: #252945;
-}
+.filter-dropdown-light { background: #ffffff; }
+.filter-dropdown-dark  { background: #252945; }
 
 .filter-option {
   display: flex;
@@ -73,11 +49,9 @@
   letter-spacing: -0.25px;
 }
 
-.filter-option input[type="checkbox"] {
-  display: none;
-}
+.filter-option input[type="checkbox"] { display: none; }
 
-.custom-checkbox {
+.custom-check {
   width: 16px;
   height: 16px;
   background: #dfe3fa;
@@ -89,16 +63,11 @@
   transition: background 0.2s;
 }
 
-.filter-option input:checked + .custom-checkbox {
-  background: #7c5dfa;
-}
+.filter-option input:checked + .custom-check { background: #7c5dfa; }
 
-.filter-status-label {
-  color: inherit;
-}
+.filter-option-light { color: #0c0e16; }
+.filter-option-dark  { color: #ffffff; }
 
 @media (max-width: 767px) {
-  .filter-label-full {
-    display: none;
-  }
+  .filter-by { display: none; }
 }

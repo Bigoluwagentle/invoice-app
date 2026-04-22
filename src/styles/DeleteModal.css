@@ -7,14 +7,8 @@
   z-index: 999;
   padding: 24px;
 }
-
-.overlay-light {
-  background: rgba(0, 0, 0, 0.5);
-}
-
-.overlay-dark {
-  background: rgba(0, 0, 0, 0.7);
-}
+.overlay-light { background: rgba(0,0,0,0.5); }
+.overlay-dark  { background: rgba(0,0,0,0.7); }
 
 .modal-box {
   border-radius: 8px;
@@ -22,76 +16,23 @@
   max-width: 480px;
   width: 100%;
 }
+.modal-light { background: #ffffff; }
+.modal-dark  { background: #1e2139; }
 
-.modal-light {
-  background: #ffffff;
-}
+.modal-title { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 13px; }
+.modal-body  { font-size: 12px; line-height: 22px; color: #888eb0; margin-bottom: 24px; }
 
-.modal-dark {
-  background: #1e2139;
-}
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
 
-.modal-title {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  margin-bottom: 13px;
-}
+.btn { padding:16px 24px; border-radius:24px; font-size:12px; font-weight:700; letter-spacing:-0.25px; cursor:pointer; border:none; transition:background 0.2s; }
+.btn:focus-visible { outline: 2px solid #7c5dfa; outline-offset: 2px; }
 
-.modal-body {
-  font-size: 12px;
-  line-height: 22px;
-  color: #888eb0;
-  margin-bottom: 24px;
-}
+.btn-secondary { background: #f9fafe; color: #7e88c3; }
+body.dark .btn-secondary { background: #252945; color: #dfe3fa; }
+.btn-secondary:hover { background: #dfe3fa; }
+body.dark .btn-secondary:hover { background: #ffffff; color: #7e88c3; }
 
-.modal-actions {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-}
+.btn-danger    { background: #ec5757; color: #ffffff; }
+.btn-danger:hover { background: #ff9797; }
 
-.btn {
-  padding: 16px 24px;
-  border-radius: 24px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: -0.25px;
-  cursor: pointer;
-  border: none;
-  transition: background 0.2s, opacity 0.2s;
-}
-
-.btn-secondary {
-  background: #f9fafe;
-  color: #7e88c3;
-}
-
-body.dark .btn-secondary {
-  background: #252945;
-  color: #dfe3fa;
-}
-
-.btn-secondary:hover {
-  background: #dfe3fa;
-}
-
-body.dark .btn-secondary:hover {
-  background: #ffffff;
-  color: #7e88c3;
-}
-
-.btn-danger {
-  background: #ec5757;
-  color: #ffffff;
-}
-
-.btn-danger:hover {
-  background: #ff9797;
-}
-
-@media (max-width: 480px) {
-  .modal-box {
-    padding: 32px 24px;
-  }
-}
+@media (max-width: 480px) { .modal-box { padding: 32px 24px; } }

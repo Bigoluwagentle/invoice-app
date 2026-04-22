@@ -10,9 +10,8 @@
   transition: background 0.3s;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .app-main {
     margin-left: 0;
-    margin-top: 0;
   }
 }
